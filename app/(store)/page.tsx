@@ -64,9 +64,29 @@ export default async function HomePage({
     <>
       {!env && <TickerBar items={tickerItems} />}
       <SiteHeader />
-      <div className="page-container">
-        <HeroCarousel live={Boolean(env)} />
-      </div>
+        <div className="relative w-full overflow-hidden">
+      
+          {/* The Video (Now it just sits inside this specific wrapper) */}
+          <div className="absolute inset-0 z-0">
+            <video
+              autoPlay
+              loop
+              muted
+              playsInline
+              className="w-full h-full object-cover opacity-85"
+            >
+              <source src="/brand/added_videos/background_video.mp4" type="video/mp4" />
+            </video>
+            {/* Overlay to keep text readable */}
+            <div className="absolute inset-0" />
+          </div>
+
+          {/* Actual content goes here, with a z-index to sit on top */}
+          <div className="relative z-10 page-container">
+            <HeroCarousel live={Boolean(env)} />
+          </div>
+         </div>
+
       <section className="border-t border-line py-9">
         <div className="page-container">
           <h2 className="mb-[18px] text-xl font-semibold">Shop by category</h2>
