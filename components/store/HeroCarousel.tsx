@@ -26,7 +26,7 @@ export function HeroCarousel({ live = false }: { live?: boolean }) {
   useEffect(() => {
     if (paused) return;
     const timer = window.setInterval(() => {
-      setIndex((current) => (current + 1) % (live ? 1 : SLIDE_COUNT));
+      setIndex((current) => (current + 1) % SLIDE_COUNT);
     }, INTERVAL_MS);
     return () => window.clearInterval(timer);
   }, [paused, live]);
@@ -46,11 +46,10 @@ export function HeroCarousel({ live = false }: { live?: boolean }) {
         style={{ transform: `translateX(-${index * 100}%)` }}
       >
         <SlideVerify />
-        {!live && <SlideArrivals />}
-        {!live && <SlideSale />}
-        {!live && <SlideUsed />}
+        <SlideArrivals />
+        <SlideSale />
+        <SlideUsed />
       </div>
-      {!live && (
         <div className="mt-1.5 flex items-center gap-3.5">
           <div className="flex gap-1.5">
             {Array.from({ length: SLIDE_COUNT }).map((_, slide) => (
@@ -82,7 +81,6 @@ export function HeroCarousel({ live = false }: { live?: boolean }) {
             </button>
           </div>
         </div>
-      )}
     </div>
   );
 }
