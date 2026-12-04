@@ -83,7 +83,7 @@ export default async function HomePage({
 
           {/* Actual content goes here, with a z-index to sit on top */}
           <div className="relative z-10 page-container">
-            <HeroCarousel live={Boolean(env)} />
+            <HeroCarousel live={Boolean(env)} products={liveProducts ?? []} />
           </div>
          </div>
 
