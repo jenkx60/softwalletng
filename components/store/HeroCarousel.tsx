@@ -19,7 +19,10 @@ import { formatNaira } from "@/lib/format";
 const SLIDE_COUNT = 4;
 const INTERVAL_MS = 5500;
 
-export function HeroCarousel({ live = false }: { live?: boolean }) {
+export function HeroCarousel({ 
+  live = false, products = [] 
+}: { live?: boolean; products?: any[]; 
+}) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -46,7 +49,7 @@ export function HeroCarousel({ live = false }: { live?: boolean }) {
         style={{ transform: `translateX(-${index * 100}%)` }}
       >
         <SlideVerify />
-        <SlideArrivals />
+        <SlideArrivals products={products} />
         <SlideSale />
         <SlideUsed />
       </div>
@@ -155,7 +158,16 @@ function SlideVerify() {
   );
 }
 
-function SlideArrivals() {
+function SlideArrivals({ products = [] }: { products?: any[] }) {
+  // 1. We only want 3 products to fit the design (2 small squares + 1 wide bar)
+  const displayProducts = products.slice(0, 3);
+
+  // 2. Helper function to find the lowest price from the database variants
+  const getLowestPrice = (product: any) => {
+    if (!product.product_variants || product.product_variants.length === 0) return 0;
+    return Math.min(...product.product_variants.map((v: any) => v.price));
+  };
+
   return (
     <SlideShell className="md:grid-cols-[1fr_.92fr] md:gap-10">
       <div>
@@ -180,26 +192,67 @@ function SlideArrivals() {
         />
       </div>
       <div className="order-first grid grid-cols-2 gap-3 md:order-none">
-        <ShelfCard name="Galaxy S24 Ultra" priceKobo={115_000_000} tag="new" />
-        <ShelfCard name="MacBook Air M2" priceKobo={98_000_000} tag="used" />
-        <div className="col-span-2 flex items-center gap-3 rounded-xl border border-line bg-panel px-3.5 py-2.5">
-          <div className="flex size-[52px] shrink-0 items-center justify-center rounded-lg bg-photo">
-            <Sparkles className="w-[42%] text-[#B7BCB5]" />
-          </div>
-          <div className="flex-1">
-            <div className="mb-0.5 text-[12.5px] font-semibold">
-              AirPods Pro 2{" "}
-              <ConditionTag
-                variant="new"
-                size="sm"
-                className="ml-1.5 align-middle"
+        
+        {/* THE SAFETY NET: If we have real data, show it! */}
+        {displayProducts.length > 0 ? (
+          <>
+            {/* Render the first 2 products in the small grid cards */}
+            {displayProducts.slice(0, 2).map((product) => (
+              <ShelfCard 
+                key={product.id} 
+                name={product.name} 
+                priceKobo={getLowestPrice(product)} 
+                tag={product.condition === "uk_used" ? "used" : "new"} 
               />
+            ))}
+            
+            {/* Render the 3rd product in the wide banner */}
+            {displayProducts[2] && (
+              <div className="col-span-2 flex items-center gap-3 rounded-xl border border-line bg-panel px-3.5 py-2.5">
+                <div className="flex size-[52px] shrink-0 items-center justify-center rounded-lg bg-photo">
+                  <Sparkles className="w-[42%] text-[#B7BCB5]" />
+                </div>
+                <div className="flex-1">
+                  <div className="mb-0.5 text-[12.5px] font-semibold">
+                    {displayProducts[2].name}{" "}
+                    <ConditionTag
+                      variant={displayProducts[2].condition === "uk_used" ? "used" : "new"}
+                      size="sm"
+                      className="ml-1.5 align-middle"
+                    />
+                  </div>
+                  <div className="text-[13px] font-bold text-ink-70">
+                    {formatNaira(getLowestPrice(displayProducts[2]))}
+                  </div>
+                </div>
+              </div>
+            )}
+          </>
+        ) : (
+          /* THE FALLBACK: If Supabase is empty, show your original mockups */
+          <>
+            <ShelfCard name="Galaxy S24 Ultra" priceKobo={115_000_000} tag="new" />
+            <ShelfCard name="MacBook Air M2" priceKobo={98_000_000} tag="used" />
+            <div className="col-span-2 flex items-center gap-3 rounded-xl border border-line bg-panel px-3.5 py-2.5">
+              <div className="flex size-[52px] shrink-0 items-center justify-center rounded-lg bg-photo">
+                <Sparkles className="w-[42%] text-[#B7BCB5]" />
+              </div>
+              <div className="flex-1">
+                <div className="mb-0.5 text-[12.5px] font-semibold">
+                  AirPods Pro 2{" "}
+                  <ConditionTag
+                    variant="new"
+                    size="sm"
+                    className="ml-1.5 align-middle"
+                  />
+                </div>
+                <div className="text-[13px] font-bold text-ink-70">
+                  {formatNaira(15_900_000)}
+                </div>
+              </div>
             </div>
-            <div className="text-[13px] font-bold text-ink-70">
-              {formatNaira(15_900_000)}
-            </div>
-          </div>
-        </div>
+          </>
+        )}
       </div>
     </SlideShell>
   );
