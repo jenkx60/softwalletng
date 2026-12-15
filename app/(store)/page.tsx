@@ -60,9 +60,14 @@ export default async function HomePage({
         .is("deleted_at", null)
         .order("name")
     : { data: null };
+  // Transform liveProducts into the shape TickerBar expects
+  const liveTickerItems = liveProducts?.map(product => ({
+    kind: "new" as const, 
+    text: `${product.name} just landed!`,
+  })) || [];
   return (
     <>
-      {!env && <TickerBar items={tickerItems} />}
+      {<TickerBar items={liveTickerItems.length > 0 ? liveTickerItems : tickerItems} />}
       <SiteHeader />
         <div className="relative w-full overflow-hidden">
       
@@ -91,7 +96,7 @@ export default async function HomePage({
         <div className="page-container">
           <h2 className="mb-[18px] text-xl font-semibold">Shop by category</h2>
           <div className="grid grid-cols-3 gap-3 md:grid-cols-6">
-            {(env ? (liveCategories ?? []) : categories).map((category) => {
+            {(liveCategories && liveCategories.length > 0 ? liveCategories : categories).map((category) => {
               const Icon =
                 categoryIcons[category.slug as keyof typeof categoryIcons] ??
                 Clock;
@@ -120,8 +125,8 @@ export default async function HomePage({
             </Link>
           </div>
           <div className="grid grid-cols-2 gap-[18px] md:grid-cols-4">
-            {env
-              ? (liveProducts ?? []).map((product) => {
+            {liveProducts && liveProducts.length > 0
+                ? liveProducts.map((product) => {
                   const cover = product.product_images.sort(
                     (a, b) => a.sort_order - b.sort_order,
                   )[0];

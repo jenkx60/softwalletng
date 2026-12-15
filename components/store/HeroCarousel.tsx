@@ -15,13 +15,15 @@ import { Button } from "@/components/ui/button";
 import { BatteryHealthBar } from "@/components/store/BatteryHealthBar";
 import { ConditionTag } from "@/components/store/ConditionTag";
 import { formatNaira } from "@/lib/format";
+// Add this to the imports at the top
+import { LiveCarouselProduct } from "@/types/catalogue";
 
 const SLIDE_COUNT = 4;
 const INTERVAL_MS = 5500;
 
 export function HeroCarousel({ 
   live = false, products = [] 
-}: { live?: boolean; products?: any[]; 
+}: { live?: boolean; products?: LiveCarouselProduct[]; 
 }) {
   const [index, setIndex] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -158,14 +160,14 @@ function SlideVerify() {
   );
 }
 
-function SlideArrivals({ products = [] }: { products?: any[] }) {
+function SlideArrivals({ products = [] }: { products?: LiveCarouselProduct[] }) {
   // 1. We only want 3 products to fit the design (2 small squares + 1 wide bar)
   const displayProducts = products.slice(0, 3);
 
   // 2. Helper function to find the lowest price from the database variants
-  const getLowestPrice = (product: any) => {
+  const getLowestPrice = (product: LiveCarouselProduct) => {
     if (!product.product_variants || product.product_variants.length === 0) return 0;
-    return Math.min(...product.product_variants.map((v: any) => v.price));
+    return Math.min(...product.product_variants.map((v) => v.price));
   };
 
   return (

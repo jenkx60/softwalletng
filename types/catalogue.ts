@@ -67,3 +67,12 @@ export type TickerItem = {
   wasKobo?: number;
   priceKobo?: number;
 };
+
+// Added to types/catalogue.ts
+export type LiveCarouselProduct = {
+  id: string;
+  slug: string;
+  name: string;
+  condition: string;
+  product_variants: { price: number }[];
+};
