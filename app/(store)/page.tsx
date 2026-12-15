@@ -61,42 +61,57 @@ export default async function HomePage({
         .order("name")
     : { data: null };
   // Transform liveProducts into the shape TickerBar expects
-  const liveTickerItems = liveProducts?.map(product => ({
-    kind: "new" as const, 
-    text: `${product.name} just landed!`,
-  })) || [];
+  const liveTickerItems =
+    liveProducts?.map((product) => ({
+      kind: "new" as const,
+      text: `${product.name} just landed!`,
+    })) || [];
   return (
     <>
-      {<TickerBar items={liveTickerItems.length > 0 ? liveTickerItems : tickerItems} />}
-      <SiteHeader />
-        <div className="relative w-full overflow-hidden">
-      
-          {/* The Video (Now it just sits inside this specific wrapper) */}
-          <div className="absolute inset-0 z-0">
-            <video
-              autoPlay
-              loop
-              muted
-              playsInline
-              className="w-full h-full object-cover opacity-85"
-            >
-              <source src="/brand/added_videos/background_video.mp4" type="video/mp4" />
-            </video>
-            {/* Overlay to keep text readable */}
-            <div className="absolute inset-0" />
-          </div>
+      {
+        <TickerBar
+          items={liveTickerItems.length > 0 ? liveTickerItems : tickerItems}
+        />
+      }
 
-          {/* Actual content goes here, with a z-index to sit on top */}
-          <div className="relative z-10 page-container">
-            <HeroCarousel live={Boolean(env)} products={liveProducts ?? []} />
-          </div>
-         </div>
+      <div className="relative w-full overflow-hidden">
+        {/* Header floats on top of the video */}
+        <div className="absolute inset-x-0 top-0 z-50">
+          <SiteHeader />
+        </div>
+
+        {/* The Video (Now it just sits inside this specific wrapper) */}
+        <div className="absolute inset-0 z-0">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover opacity-85"
+          >
+            <source
+              src="/brand/added_videos/background_video.mp4"
+              type="video/mp4"
+            />
+          </video>
+          {/* Overlay to keep text readable */}
+          <div className="absolute inset-0" />
+        </div>
+
+        {/* Actual content goes here, with a z-index to sit on top */}
+        <div className="relative z-10 page-container mt-20">
+          <HeroCarousel live={Boolean(env)} products={liveProducts ?? []} />
+        </div>
+      </div>
 
       <section className="border-t border-line py-9">
         <div className="page-container">
           <h2 className="mb-[18px] text-xl font-semibold">Shop by category</h2>
           <div className="grid grid-cols-3 gap-3 md:grid-cols-6">
-            {(liveCategories && liveCategories.length > 0 ? liveCategories : categories).map((category) => {
+            {(liveCategories && liveCategories.length > 0
+              ? liveCategories
+              : categories
+            ).map((category) => {
               const Icon =
                 categoryIcons[category.slug as keyof typeof categoryIcons] ??
                 Clock;
@@ -126,7 +141,7 @@ export default async function HomePage({
           </div>
           <div className="grid grid-cols-2 gap-[18px] md:grid-cols-4">
             {liveProducts && liveProducts.length > 0
-                ? liveProducts.map((product) => {
+              ? liveProducts.map((product) => {
                   const cover = product.product_images.sort(
                     (a, b) => a.sort_order - b.sort_order,
                   )[0];
