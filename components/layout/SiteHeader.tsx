@@ -60,7 +60,7 @@ export function SiteHeader({
   }
 
   return (
-    <header className="border-b border-line bg-paper">
+    <header className="border-b border-line bg-paper md:w-4/5 md:mx-auto md:mt-4 md:rounded-full  md:flex md:top-10 md:left-0 md:right-0 md:z-50 md:justify-between md:items-center">
       <div className="page-container flex items-center gap-8 py-[18px]">
         <Logo />
         <nav className="hidden flex-1 items-center gap-[26px] text-sm text-ink-70 md:flex">

@@ -146,7 +146,7 @@ function SlideVerify() {
             <circle cx="50" cy="82" r="3" />
           </svg>
         </div>
-        <div className="absolute right-2 -bottom-[18px] w-[180px] rounded-xl border-l-4 border-blue bg-panel p-3.5 shadow-soft md:right-[-14px] md:bottom-9 md:w-[220px] md:p-4">
+        <div className="absolute right-[5px] bottom-[5px] w-[180px] rounded-xl border-l-4 border-blue bg-panel p-3.5 shadow-soft  md:bottom-9 md:w-[220px] md:p-4">
           <div className="mb-1 text-[11px] tracking-wide text-ink-45 uppercase">
             Condition — UK Used
           </div>
